@@ -2,7 +2,6 @@ name: Build Documentation
 
 on:
   push:
-    branches: [ develop ]
     tags: [ 'v[0-9]*' ]
   pull_request:
     branches: [ main ]
@@ -94,7 +93,7 @@ jobs:
 
     - name: Validate PDF/A-3u
       run: |
-        docker run --rm -v $(pwd)/tex:/data verapdf/cli \
+        docker run --rm -v $(pwd)/tex:/data verapdf/cli:v1.30.4 \
           --flavour 3u --format mrr /data/main-standard.pdf > pdfa-report.xml 2>&1 || true
         
         PASSED=$(grep -oP 'passedChecks="\K[0-9]+' pdfa-report.xml | head -1)
@@ -140,7 +139,7 @@ jobs:
 
     - name: Validate PDF/A-3u
       run: |
-        docker run --rm -v $(pwd)/tex:/data verapdf/cli \
+        docker run --rm -v $(pwd)/tex:/data verapdf/cli:v1.30.4 \
           --flavour 3u --format mrr /data/main-accessible.pdf > pdfa-report.xml 2>&1 || true
         
         PASSED=$(grep -oP 'passedChecks="\K[0-9]+' pdfa-report.xml | head -1)
@@ -154,7 +153,7 @@ jobs:
 
     - name: Validate PDF/UA-1
       run: |
-        docker run --rm -v $(pwd)/tex:/data verapdf/cli \
+        docker run --rm -v $(pwd)/tex:/data verapdf/cli:v1.30.4 \
           --flavour ua1 --format mrr /data/main-accessible.pdf > ua-report.xml 2>&1 || true
         
         PASSED=$(grep -oP 'passedChecks="\K[0-9]+' ua-report.xml | head -1)

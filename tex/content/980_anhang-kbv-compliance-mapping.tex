@@ -98,7 +98,7 @@ wo die Umsetzung dokumentiert ist.
   48 & Schutz vor unerlaubter automatisierter Nutzung (Anbieter) & n.a.
   &~\ref{sec:kommunikation} Website-Sicherheit \\
   49 & Kryptografische Sicherung vertraulicher Daten (Anwender) & + &~\ref{sec:internet}
-  Internet/Cloud \\
+  Internet/Cloud,~\ref{sec:krypto} Kryptografie/PQC \\
   50 & Sicherheit von Cloud-Dienstleistern & + &~\ref{sec:internet} Internet/Cloud \\
   \bottomrule
 \end{longtable}
@@ -120,7 +120,7 @@ freiwillig (nicht verpflichtend für Praxen $\leq$5)}
   \midrule  \endhead\fi
 
   1 & Alarmierung und Logging: Wichtige Ereignisse auf Netzkomponenten automatisch an zentrales Management-System übermitteln & ± &~\ref{sec:netzwerk} \RouterKurz{}-Logging, macOS-Systemlogs, kein zentrales SIEM (Einzelpraxis-angemessen) \\
-  2 & Nutzung verschlüsselter Verbindungen (TLS): Kryptografische Algorithmen nach Stand der Technik verwenden & + &~\ref{sec:kommunikation} TLS 1.2+, HTTPS, S/MIME dokumentiert \\
+  2 & Nutzung verschlüsselter Verbindungen (TLS): Kryptografische Algorithmen nach Stand der Technik verwenden & + &~\ref{sec:kommunikation} TLS 1.2+, HTTPS, S/MIME dokumentiert;~\ref{sec:krypto} Kryptografie/PQC \\
   3 & Restriktive Rechtevergabe: Rechte nach Need-to-know-Prinzip, regelmäßige Überprüfung & + &~\ref{sec:rechte-rollenmatrix} Rollenmatrix, Einzelpraxis-Berechtigungen dokumentiert \\
   4 & Sichere zentrale Authentisierung in Windows-Netzen (Kerberos/SSO): Ausschließlich Kerberos für SSO & n.a. & Nicht anwendbar (macOS-Umgebung, kein Windows-Netz) \\
   5 & Richtlinie für mobile Geräte: Verbindliche Richtlinie für Mitarbeitende zur Benutzung mobiler Geräte & + &~\ref{sec:anhang-mobile} Mobile-Geräte-Richtlinie mit Unterschrift \\

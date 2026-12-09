@@ -7,13 +7,20 @@ and this project adheres to date-based versioning (YYYY.MM.DD).
 
 ## [Unreleased]
 
+## [2026.12.09] - 2026-12-09
+
+Post-Quanten-Vorsorge (PQC), Druckversion im Release mit stabilen Download-Links und CI-Pflege.
+
 ### Hinzugefügt
+- Abschnitt „Kryptografie und Post-Quanten-Vorsorge (PQC)“ (freiwillig, über KBV hinaus): Einordnung (BSI, EU-Fahrplan 2030/2035), Empfehlungen für die Praxis (Updates, TI-Kartentausch, Backups, Beschaffung), Info für IT-Dienstleister, optionaler Prüfpunkt in der Eigenprüfung, Glossar
 - Druckversion (PDF/X-1a) wird in CI gebaut und ans Release angehängt
 
 ### Geändert
 - Release-Assets versionslos benannt → stabile `latest/download`-Links in der README (keine Pflege pro Release)
 - CI baut nicht mehr bei jedem main-Push (Validierung via PR, Release via Tag)
-- metadata-sample auf 2026.06.22 aktualisiert; `*.diff` in .gitignore
+- metadata-sample auf 2026.12.09 aktualisiert; `*.diff` in .gitignore
+- CI: verapdf gepinnt (v1.30.4), toter `develop`-Trigger entfernt, Dependabot für GitHub Actions; AGENTS.md aktualisiert
+- README: Hinweis auf PQC-Vorsorge
 
 ## [2026.06.22] - 2026-06-22
 
