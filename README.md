@@ -8,6 +8,8 @@ Diese Vorlage liefert eine **praxisnahe, auditfähige IT-Sicherheitsdokumentatio
 
 > 💡 **Compliance-Grundsatz:** *„Schreibe nur auf, was du tust – und tue, was du aufgeschrieben hast."*
 
+> 🔐 **Neu: Post-Quanten-Vorsorge (PQC).** Was KI-gestützte Kryptoanalyse und Quantencomputer für die Praxis bedeuten – kurz eingeordnet, mit pragmatischen Empfehlungen und Prüfhinweisen für den IT-Dienstleister (freiwillig, über die KBV-Richtlinie hinaus).
+
 **📄 Beispiel-PDFs herunterladen:**
 
 - [Standard-Version](https://github.com/carhensi/kbv-it-sicherheit-template/releases/latest/download/IT-Sicherheitsdokumentation.pdf) (PDF/A-3u)
@@ -50,6 +52,7 @@ Diese Vorlage liefert eine **praxisnahe, auditfähige IT-Sicherheitsdokumentatio
 - **IT-Notfallkarte** zum Ausdrucken
 - **Vorlagen** für Geräteliste, Netzplan, Schulungsplan
 - **DSGVO-Verarbeitungsverzeichnis**
+- **Post-Quanten-Vorsorge (PQC):** Empfehlungen zu Verschlüsselung, Zertifikaten und Backups
 - **Professionelles PDF** (archivierbar, barrierefrei)
 
 ## 💻 Für IT-Dienstleister und technisch Versierte
@@ -76,7 +79,7 @@ Die Vorlage enthält Beispieldaten einer fiktiven Praxis. Für Ihre Praxis müss
 
 ### Kapitel
 - **Einleitung:** Zweck, Geltungsbereich, Struktur
-- **IT-Sicherheitskonzept:** Personal, Netzwerk, Sicherheit
+- **IT-Sicherheitskonzept:** Personal, Netzwerk, Sicherheit, Kryptografie & Post-Quanten-Vorsorge (PQC)
 - **Kommunikationsrichtlinie:** E-Mail, Spam
 - **Telematikinfrastruktur:** TI-Betrieb, Sicherheitsmaßnahmen
 - **Mobile Geräte:** iPhone/iPad, App-Sicherheit

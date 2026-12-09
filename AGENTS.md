@@ -49,12 +49,14 @@ Output: `tex/main-{standard,accessible,printable}.pdf`. Der Build läuft `lualat
   Grün = `failedChecks="0"`.
 - `make test` (5 pytest-Tests).
 - **Kein** chktex/aspell-Gate. `.aspell.de.pws`/`.chktexrc` sind nur lokale Editor-Configs.
-- **printable wird in CI nicht gebaut** – nach Änderungen an gemeinsamen Dateien lokal
-  `make build-printable` gegenprüfen.
+- **printable** wird in CI gebaut, aber nicht von verapdf geprüft (kein PDF/X-Profil) – nach
+  Änderungen an gemeinsamen Dateien lokal `make build-printable` gegenprüfen.
+- verapdf ist im Workflow gepinnt (`verapdf/cli:vX.Y.Z`); Action-Updates kommen per Dependabot.
 - CI läuft auf `ubuntu-latest` mit Docker-in-Docker; das Build-Image kommt aus
   `TEXLIVE_IMAGE` im Makefile (kein `container:`). `vars.USE_SAMPLE_DATA=true` → Build mit
   `metadata-sample.tex` (`metadata.tex` ist gitignored).
-- Release-Assets: nur **Standard + Accessible** PDF (kein printable).
+- Release-Assets: **Standard, Accessible, Druckversion** mit versionslosen Namen
+  (`IT-Sicherheitsdokumentation[-accessible|-printable].pdf`) → README nutzt `latest/download`.
 - Repo erlaubt nur **Squash-Merge**.
 
 ## Fallstricke (wichtig!)
@@ -117,9 +119,9 @@ Signatur ist trotzdem da. Mit ephemerer allowed_signers-Datei (`<email> <ssh-key
 
 Kein `gh workflow run`/`initial_release`-Flag mehr. Der `release`-Job läuft **nur** beim
 Tag-Push (im PR übersprungen) — also erstmalig „echt" beim Release; Lauf beobachten.
-README-Download-Links sind versions-hartkodiert → pro Release anpassen (offener TODO:
-versionslose Asset-Namen).
+README-Download-Links sind versionslos (`releases/latest/download/…`) – keine Pflege pro Release.
 
 ## Git
 
 Nicht ungefragt committen/pushen. Default-Branch ist `main`; für Änderungen Branch anlegen.
+Remote läuft lokal über den SSH-Alias `personalgit` (`git@personalgit:carhensi/kbv-it-sicherheit-template.git`).

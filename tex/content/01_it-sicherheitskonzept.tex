@@ -307,6 +307,45 @@ Cloud-Computing verarbeitet werden, verfügt der Anbieter über ein aktuelles C5
 entsprechend § 393 SGB V in Verbindung mit § 384 SGB V (\KIToolName{}, \PVSName{} TI-Gateway).
 Alle Cloud-Dienste werden im Verzeichnis von Verarbeitungstätigkeiten (VVT, \cref{sec:vvt}) dokumentiert.
 
+\subsection{Kryptografie und Post-Quanten-Vorsorge (PQC)}
+\label{sec:krypto}
+
+\Hinweis Dieser Abschnitt geht über die KBV-IT-Sicherheitsrichtlinie hinaus (Bezug:
+Anlage~1 Nr.~49, Anlage~5 Nr.~2) und enthält \emph{Empfehlungen}, keine Pflichten.
+
+\textbf{Einordnung:} Verschlüsselung und digitale Signaturen (z.\,B.\ Zertifikate von
+Websites, TI-Karten, Software-Updates) beruhen heute meist auf Verfahren, die künftige
+Quantencomputer brechen könnten. Neue Erkenntnisse, u.\,a.\ durch KI-gestützte
+Kryptoanalyse (2026), beschleunigen diese Entwicklung. Das BSI sieht keine unmittelbare
+Gefährdung, empfiehlt aber die zügige Umstellung auf Post-Quanten-Kryptografie (PQC).
+Nach dem EU-Fahrplan sollen kritische Systeme bis Ende 2030 und alle übrigen bis
+Ende 2035 umgestellt sein.
+
+\textbf{Rolle der Praxis:} Umgestellt wird durch gematik, Hersteller und Dienstleister,
+meist per Update. Empfohlen wird:
+\begin{itemize}
+  \item Updates zeitnah zulassen; den Kartentausch in der TI (z.\,B.\ RSA$\to$ECC)
+        fristgerecht umsetzen -- dieser ist von der gematik verbindlich vorgegeben (\cref{sec:ti}).
+  \item Backups verschlüsselt halten (AES-256, gilt auch gegenüber Quantencomputern als
+        sicher), Schlüssel im \PasswortManager{} plus offline (\cref{sec:datensicherung}).
+        Langlebige Daten sind das Hauptziel für \enquote{jetzt speichern, später entschlüsseln}.
+  \item Bei Neuanschaffungen (Kartenterminal, Router, NAS, Medizingeräte) nach einer
+        Update-Zusage für neue Verfahren fragen; Austausch über das EOL-Datum der
+        Geräteliste (\cref{sec:geraeteliste}) einplanen.
+\end{itemize}
+
+\textbf{Info für den IT-Dienstleister:} Im Rahmen seiner Prüfungen empfiehlt sich:
+Website und E-Mail-Domain mit kostenlosen Tests prüfen (z.\,B.\
+\url{https://www.ssllabs.com/ssltest}, \url{https://internet.nl}) -- sie zeigen, ob
+Verbindungen modern verschlüsselt sind; prüfen, ob der Schlüsselaustausch bereits
+PQC-fähig ist (Browser zeigt z.\,B.\ \texttt{X25519MLKEM768}); Ablaufdaten von
+Zertifikaten (z.\,B.\ S/MIME) im Blick behalten; bei PVS, Router-VPN und NAS die
+Umstellbarkeit auf PQC beim Hersteller erfragen (\enquote{Krypto-Agilität}).
+
+\Hinweis Kein Aktionismus: Phishing, fehlende Updates und gestohlene Passwörter sind für
+die Praxis die größeren Risiken; Updates, starke Passwörter und
+Zwei-Faktor-Authentisierung haben Vorrang.
+
 \subsection{Datensicherung}
 \label{sec:datensicherung}
 
@@ -355,6 +394,7 @@ VPN-Konfiguration und -Betrieb erfolgen durch den IT-Ansprechpartner.
 Die Backup-Schlüssel für die verschlüsselten Time Machine-Container werden
 ausschließlich von der \PraxisInhaberBezeichnung{} verwaltet und sicher in \PasswortManager{}
 gespeichert. Das NAS steht gesichert am \BackupStandort{}.
+Zur langfristigen Schutzwirkung der Verschlüsselung (Post-Quanten-Vorsorge) siehe \cref{sec:krypto}.
 
 \textbf{Backup-Aufbewahrung und Ausdünnung:} Time Machine dünnt Backups automatisch aus:
 Stündliche Backups der letzten 24 Stunden, tägliche des letzten Monats, danach
